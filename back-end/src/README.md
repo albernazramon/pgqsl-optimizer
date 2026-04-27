@@ -21,7 +21,7 @@ Esta API foi projetada para se conectar a um banco de dados PostgreSQL **já exi
 pip install -r requirements.txt
 ```
 
-2. Configure o arquivo `.env` na raiz do repositório:
+2. Configure o arquivo `.env` na pasta `back-end`:
    - `GOOGLE_API_KEY`: Sua chave da API do Google (Gemini).
    - `PINECONE_API_KEY`: Sua chave da API do Pinecone.
    - `PINECONE_INDEX_NAME`: Nome do índice no Pinecone.
@@ -30,6 +30,7 @@ pip install -r requirements.txt
 3. Execute a API:
 
 ```bash
+cd back-end
 python src/presentation/api.py
 ```
 
