@@ -6,7 +6,10 @@ import uvicorn
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+# Adiciona a raiz do projeto ao sys.path para suportar as importações do módulo 'src'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
 from src.domain.entities import QueryOptimizationRequest
 from src.application.optimize_query_use_case import OptimizeQueryUseCase
@@ -30,7 +33,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PINECONE_API_KEY = os.environ.get("PINECONE_API_KEY")
 PINECONE_INDEX_NAME = os.environ.get("PINECONE_INDEX_NAME")
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
